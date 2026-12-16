@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#30221f">
+<title>Mi Biblioteca</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#eee5d7;color:#382720;
+ font-family:Georgia,serif;
+}
+header{
+ background:#30221f;color:#e8d5ae;
+ padding:30px 22px;
+ border-bottom:4px solid #aa854b;
+}
+header small{letter-spacing:4px;color:#c5a875}
+h1{font-size:34px;margin:12px 0}
+nav{
+ display:flex;gap:18px;overflow:auto;
+ padding:16px;background:#49332e;color:#f2e6d1;
+}
+nav a{color:inherit;text-decoration:none;white-space:nowrap}
+main{padding:22px;max-width:950px;margin:auto}
+h2{border-bottom:1px solid #ad8b59;padding-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{
+ background:#fffaf0;padding:18px;border:1px solid #d5c2a2;
+}
+.stat strong{display:block;font-size:27px;color:#792f40}
+input{
+ width:100%;padding:14px;border:1px solid #aa916d;
+ background:#fffaf0;font-size:16px;margin:12px 0;
+}
+.books{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.book{
+ background:#fffaf0;padding:12px;
+ border:1px solid #d5c2a2;
+}
+.cover{
+ height:175px;background:#49332e;
+ display:flex;align-items:center;justify-content:center;
+ color:#e7d2a8;text-align:center;padding:12px;
+}
+.book h3{font-size:16px;margin-bottom:5px}
+.book p{font-size:13px;color:#806b58}
+footer{text-align:center;padding:25px;color:#806b58}
+@media(min-width:650px){
+ .books{grid-template-columns:repeat(4,1fr)}
+ .stats{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+ <small>THE PRIVATE LIBRARY</small>
+ <h1>Mi Biblioteca</h1>
+ <p>Un universo de historias y mundos por descubrir.</p>
+</header>
+<nav>
+ <a href="#inicio">Inicio</a>
+ <a href="#biblioteca">Mi biblioteca</a>
+ <a href="#autores">Autores</a>
+ <a href="#sagas">Sagas</a>
+ <a href="#favoritos">Favoritos</a>
+</nav>
+<main>
+<section id="inicio">
+ <h2>Bienvenida a tu biblioteca</h2>
+ <div class="stats">
+  <div class="stat"><strong id="total">0</strong>Libros</div>
+  <div class="stat"><strong id="read">0</strong>Leídos</div>
+  <div class="stat"><strong id="pending">0</strong>Pendientes</div>
+  <div class="stat"><strong id="authors">0</strong>Autores</div>
+ </div>
+</section>
+<section id="biblioteca">
+ <h2>Mi colección</h2>
+ <input id="search" placeholder="Buscar libro o autor...">
+ <div class="books" id="books"></div>
+</section>
+<section id="autores"><h2>Mis autores</h2>
+<p>Próximamente: tu colección organizada por escritores.</p></section>
+<section id="sagas"><h2>Mis sagas</h2>
+<p>Próximamente: todas tus sagas y sus tomos.</p></section>
+<section id="favoritos"><h2>Mis favoritos</h2>
+<p>Próximamente: tus lecturas favoritas.</p></section>
+</main>
+<footer>MI BIBLIOTECA · DARK ACADEMIA</footer>
+<script>
+const books=[];
+function render(){
+ document.getElementById('total').textContent=books.length;
+ document.getElementById('read').textContent=books.filter(b=>b.status==='Leído').length;
+ document.getElementById('pending').textContent=books.filter(b=>b.status==='Pendiente').length;
+ document.getElementById('authors').textContent=new Set(books.map(b=>b.author)).size;
+ const q=document.getElementById('search').value.toLowerCase();
+ document.getElementById('books').innerHTML=books.filter(b=>(b.title+' '+b.author).toLowerCase().includes(q)).map(b=>`
+ <article class="book">
+ <div class="cover">${b.title}</div>
+ <h3>${b.title}</h3><p>${b.author}</p>
+ </article>`).join('');
+}
+document.getElementById('search').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
