@@ -1,109 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#30221f">
 <title>Mi Biblioteca</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#eee5d7;color:#382720;
- font-family:Georgia,serif;
-}
-header{
- background:#30221f;color:#e8d5ae;
- padding:30px 22px;
- border-bottom:4px solid #aa854b;
-}
-header small{letter-spacing:4px;color:#c5a875}
-h1{font-size:34px;margin:12px 0}
-nav{
- display:flex;gap:18px;overflow:auto;
- padding:16px;background:#49332e;color:#f2e6d1;
-}
-nav a{color:inherit;text-decoration:none;white-space:nowrap}
-main{padding:22px;max-width:950px;margin:auto}
-h2{border-bottom:1px solid #ad8b59;padding-bottom:10px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{
- background:#fffaf0;padding:18px;border:1px solid #d5c2a2;
-}
-.stat strong{display:block;font-size:27px;color:#792f40}
-input{
- width:100%;padding:14px;border:1px solid #aa916d;
- background:#fffaf0;font-size:16px;margin:12px 0;
-}
-.books{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.book{
- background:#fffaf0;padding:12px;
- border:1px solid #d5c2a2;
-}
-.cover{
- height:175px;background:#49332e;
- display:flex;align-items:center;justify-content:center;
- color:#e7d2a8;text-align:center;padding:12px;
-}
-.book h3{font-size:16px;margin-bottom:5px}
-.book p{font-size:13px;color:#806b58}
-footer{text-align:center;padding:25px;color:#806b58}
-@media(min-width:650px){
- .books{grid-template-columns:repeat(4,1fr)}
- .stats{grid-template-columns:repeat(4,1fr)}
-}
+:root{--ink:#30221f;--brown:#49342d;--wine:#702f40;--gold:#bd995d;--cream:#f1e7d6;--paper:#fbf6ed;--muted:#806d5d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif}
+header{background:linear-gradient(130deg,#241a18,#49332d);color:var(--cream);padding:26px 20px 20px;border-bottom:4px solid var(--gold)}
+.kicker{font:11px Arial;letter-spacing:3px;color:#d4b77f}.brand{font-size:34px;margin:9px 0 4px}.sub{color:#d7c6ad;font-size:14px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:var(--brown);position:sticky;top:0;z-index:3}
+nav button{white-space:nowrap;border:1px solid #81634d;background:transparent;color:#f5ead8;border-radius:22px;padding:9px 13px;font:13px Arial}
+nav button.active{background:var(--gold);color:#281d19;border-color:var(--gold)}
+main{max-width:1050px;margin:auto;padding:20px 16px 70px}.section{display:none}.section.active{display:block}
+h2{font-size:24px;font-weight:normal;border-bottom:1px solid #c9b797;padding-bottom:10px;margin:12px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.panel{background:var(--paper);border:1px solid #d6c6a9;padding:15px;border-radius:8px}
+.stat b{display:block;font-size:27px;color:var(--wine)}.stat span{font:12px Arial;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+button,.btn{cursor:pointer}.primary{background:var(--wine);color:white;border:0;border-radius:6px;padding:12px 15px;font:14px Arial}.secondary{background:transparent;color:var(--wine);border:1px solid var(--wine);border-radius:6px;padding:11px 14px;font:14px Arial}
+input,select,textarea{width:100%;padding:12px;border:1px solid #c9b797;background:#fffdf8;border-radius:5px;font:15px Arial;color:var(--ink);margin:5px 0 12px}
+label{font:12px Arial;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.book{background:var(--paper);border:1px solid #d6c6a9;border-radius:7px;padding:10px;min-width:0}
+.cover{height:170px;background:#49342d;display:flex;align-items:center;justify-content:center;text-align:center;color:#e8d7b6;padding:10px;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:contain;background:#eee}
+.book h3{font-size:15px;margin:9px 0 4px}.book p{font:12px Arial;color:var(--muted);margin:3px 0}
+.tag{display:inline-block;background:#eadcc4;color:#684638;border-radius:12px;padding:4px 7px;font:10px Arial;margin-top:6px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{grid-column:1/-1}
+.hidden{display:none!important}.note{font:12px Arial;color:var(--muted);line-height:1.5}
+#reader{width:100%;max-width:420px;margin:10px auto}
+.modal{background:var(--paper);border:1px solid #c9b797;padding:15px;border-radius:8px;margin-top:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,1fr)}main{padding-top:28px}}
 </style>
 </head>
 <body>
-<header>
- <small>THE PRIVATE LIBRARY</small>
- <h1>Mi Biblioteca</h1>
- <p>Un universo de historias y mundos por descubrir.</p>
-</header>
+<header><div class="kicker">THE PRIVATE LIBRARY</div><div class="brand">Mi Biblioteca</div><div class="sub">Tu colección física, a tu manera.</div></header>
 <nav>
- <a href="#inicio">Inicio</a>
- <a href="#biblioteca">Mi biblioteca</a>
- <a href="#autores">Autores</a>
- <a href="#sagas">Sagas</a>
- <a href="#favoritos">Favoritos</a>
+<button class="active" data-tab="inicio">Inicio</button><button data-tab="coleccion">Mi colección</button><button data-tab="anadir">Añadir libro</button><button data-tab="autores">Autores y sagas</button>
 </nav>
 <main>
-<section id="inicio">
- <h2>Bienvenida a tu biblioteca</h2>
- <div class="stats">
-  <div class="stat"><strong id="total">0</strong>Libros</div>
-  <div class="stat"><strong id="read">0</strong>Leídos</div>
-  <div class="stat"><strong id="pending">0</strong>Pendientes</div>
-  <div class="stat"><strong id="authors">0</strong>Autores</div>
- </div>
+<section id="inicio" class="section active">
+<h2>Bienvenida a tu biblioteca</h2>
+<div class="stats">
+<div class="stat"><b id="total">0</b><span>Libros en colección</span></div>
+<div class="stat"><b id="read">0</b><span>Terminados</span></div>
+<div class="stat"><b id="tbr">0</b><span>Pendientes</span></div>
+<div class="stat"><b id="authors">0</b><span>Autores</span></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2 style="margin-top:0">Tu biblioteca personal</h2><p class="note">Añade libros escaneando el ISBN del código de barras o buscándolos por título. Los datos se guardan en este navegador en esta primera versión.</p><button class="primary" onclick="showTab('anadir')">＋ Añadir un libro</button></div>
 </section>
-<section id="biblioteca">
- <h2>Mi colección</h2>
- <input id="search" placeholder="Buscar libro o autor...">
- <div class="books" id="books"></div>
+<section id="coleccion" class="section">
+<h2>Mi colección</h2>
+<input id="search" placeholder="Buscar por título, autor, saga o ISBN…">
+<div class="actions"><select id="filterStatus" style="max-width:190px"><option value="">Todos los estados</option><option>Pendiente</option><option>Leyendo</option><option>Terminado</option><option>Pausado</option></select><select id="sort" style="max-width:190px"><option value="author">Ordenar: autor</option><option value="title">Ordenar: título</option><option value="recent">Añadidos recientemente</option></select></div>
+<div id="bookGrid" class="grid"></div><p id="empty" class="note">Todavía no has añadido libros.</p>
 </section>
-<section id="autores"><h2>Mis autores</h2>
-<p>Próximamente: tu colección organizada por escritores.</p></section>
-<section id="sagas"><h2>Mis sagas</h2>
-<p>Próximamente: todas tus sagas y sus tomos.</p></section>
-<section id="favoritos"><h2>Mis favoritos</h2>
-<p>Próximamente: tus lecturas favoritas.</p></section>
+<section id="anadir" class="section">
+<h2>Añadir un libro</h2>
+<div class="panel">
+<label>ISBN / código de barras</label>
+<input id="isbn" inputmode="numeric" placeholder="Escanea o escribe el ISBN">
+<div class="actions"><button class="primary" id="lookup">Buscar ISBN</button><button class="secondary" id="scanBtn">Abrir escáner</button></div>
+<div id="reader" class="hidden"></div><p class="note">El escáner necesita permiso de cámara y una conexión segura (HTTPS). Si Safari no permite escanear, escribe el ISBN manualmente.</p>
+</div>
+<div class="panel" style="margin-top:12px">
+<form id="bookForm">
+<div class="formgrid">
+<div class="full"><label>Título *</label><input id="title" required></div>
+<div><label>Autor/a</label><input id="author"></div><div><label>ISBN</label><input id="isbn2"></div>
+<div><label>Saga / colección</label><input id="saga"></div><div><label>N.º de tomo</label><input id="volume"></div>
+<div><label>Editorial</label><input id="publisher"></div><div><label>Género</label><input id="genre"></div>
+<div><label>Estado</label><select id="status"><option>Pendiente</option><option>Leyendo</option><option>Terminado</option><option>Pausado</option></select></div>
+<div><label>Valoración (0–5)</label><select id="rating"><option value="">Sin valorar</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div class="full"><label>URL de portada (opcional)</label><input id="cover" placeholder="https://…"></div>
+<div class="full"><label>Notas</label><textarea id="notes" rows="2"></textarea></div>
+</div>
+<div class="actions"><button class="primary" type="submit">Guardar en mi biblioteca</button><button class="secondary" type="reset">Limpiar</button></div>
+</form>
+</div>
+</section>
+<section id="autores" class="section"><h2>Autores y sagas</h2><div id="authorList" class="panel"></div></section>
 </main>
-<footer>MI BIBLIOTECA · DARK ACADEMIA</footer>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
-const books=[];
+const KEY='miBiblioteca_v1';let books=JSON.parse(localStorage.getItem(KEY)||'[]');let scanner=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(books));render()}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id!=='anadir')stopScanner()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
- document.getElementById('total').textContent=books.length;
- document.getElementById('read').textContent=books.filter(b=>b.status==='Leído').length;
- document.getElementById('pending').textContent=books.filter(b=>b.status==='Pendiente').length;
- document.getElementById('authors').textContent=new Set(books.map(b=>b.author)).size;
- const q=document.getElementById('search').value.toLowerCase();
- document.getElementById('books').innerHTML=books.filter(b=>(b.title+' '+b.author).toLowerCase().includes(q)).map(b=>`
- <article class="book">
- <div class="cover">${b.title}</div>
- <h3>${b.title}</h3><p>${b.author}</p>
- </article>`).join('');
+ $('total').textContent=books.length;$('read').textContent=books.filter(b=>b.status==='Terminado').length;$('tbr').textContent=books.filter(b=>b.status==='Pendiente').length;$('authors').textContent=new Set(books.map(b=>b.author).filter(Boolean).map(a=>a.toLowerCase())).size;
+ const q=$('search').value.toLowerCase(),st=$('filterStatus').value,sort=$('sort').value;
+ let list=books.filter(b=>([b.title,b.author,b.saga,b.isbn].join(' ').toLowerCase().includes(q))&&(!st||b.status===st));
+ list.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):sort==='recent'?b.created-a.created:(a.author||'').localeCompare(b.author||''));
+ $('bookGrid').innerHTML=list.map(b=>`<article class="book"><div class="cover">${b.cover?`<img src="${esc(b.cover)}" alt="Portada de ${esc(b.title)}" onerror="this.remove()">`:esc(b.title)}</div><h3>${esc(b.title)}</h3><p>${esc(b.author||'Autor desconocido')}</p><p>${esc(b.saga||'Sin saga')}${b.volume?' · Tomo '+esc(b.volume):''}</p><span class="tag">${esc(b.status)}</span><div class="actions"><button class="secondary" onclick="editBook('${b.id}')">Editar</button><button class="secondary" onclick="deleteBook('${b.id}')">Eliminar</button></div></article>`).join('');
+ $('empty').classList.toggle('hidden',list.length>0);
+ const groups={};books.forEach(b=>{let a=b.author||'Autor desconocido';(groups[a]??=[]).push(b)});
+ $('authorList').innerHTML=Object.keys(groups).sort().map(a=>`<p><b>${esc(a)}</b> — ${groups[a].length} libro(s)<br><span class="note">${groups[a].map(x=>esc(x.title)).join(' · ')}</span></p>`).join('')||'Aún no hay autores registrados.';
 }
-document.getElementById('search').addEventListener('input',render);
+$('search').oninput=render;$('filterStatus').onchange=render;$('sort').onchange=render;
+function fill(b){['title','author','isbn2','saga','volume','publisher','genre','status','rating','cover','notes'].forEach((id,i)=>$(id).value=b[['title','author','isbn','saga','volume','publisher','genre','status','rating','cover','notes'][i]]||'');showTab('anadir')}
+function editBook(id){let b=books.find(x=>x.id===id);if(!b)return;fill(b);$('bookForm').dataset.edit=id}
+function deleteBook(id){if(confirm('¿Eliminar este libro de tu biblioteca?')){books=books.filter(x=>x.id!==id);save()}}
+$('bookForm').onsubmit=e=>{e.preventDefault();let id=$('bookForm').dataset.edit;let b={id:id||String(Date.now()),title:$('title').value.trim(),author:$('author').value.trim(),isbn:$('isbn2').value.trim(),saga:$('saga').value.trim(),volume:$('volume').value.trim(),publisher:$('publisher').value.trim(),genre:$('genre').value.trim(),status:$('status').value,rating:$('rating').value,cover:$('cover').value.trim(),notes:$('notes').value,created:Date.now()};if(!b.title)return;if(id){books=books.map(x=>x.id===id?{...x,...b}:x)}else books.push(b);delete $('bookForm').dataset.edit;$('bookForm').reset();$('isbn').value='';save();showTab('coleccion')};
+$('lookup').onclick=async()=>{let code=($('isbn').value||'').replace(/[^0-9Xx]/g,'');if(!code){alert('Escribe primero un ISBN.');return}try{let r=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(code));let j=await r.json();let v=j.items?.[0]?.volumeInfo;if(!v){alert('No se encontró el libro. Puedes rellenar la ficha manualmente.');return}$('title').value=v.title||'';$('author').value=(v.authors||[]).join(', ');$('isbn2').value=code;$('publisher').value=v.publisher||'';$('genre').value=(v.categories||[]).join(', ');$('cover').value=(v.imageLinks?.thumbnail||'').replace('http:','https:');showTab('anadir')}catch(e){alert('No se pudo consultar el catálogo. Comprueba tu conexión e inténtalo de nuevo.')}};
+$('scanBtn').onclick=async()=>{if(!window.Html5Qrcode){alert('No se pudo cargar el escáner. Escribe el ISBN manualmente.');return}$('reader').classList.remove('hidden');if(!scanner)scanner=new Html5Qrcode('reader');try{await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:130},formatsToSupport:[Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8]},async txt=>{$('isbn').value=txt;await stopScanner();$('lookup').click()})}catch(e){alert('No se pudo abrir la cámara. Revisa el permiso de Safari.');}};
+async function stopScanner(){if(scanner){try{if(scanner.isScanning)await scanner.stop()}catch(e){}$('reader').classList.add('hidden')}}
 render();
 </script>
 </body>
