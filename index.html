@@ -1,43 +1,27 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
- <!-- ICONO BIBLIOTECA RIVENDELL -->
-<link rel="icon" type="image/png" href="./icon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
-
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mi Biblioteca">
-<meta name="theme-color" content="#17251b">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#263b32">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <title>Biblioteca de Rivendell</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
-:root{
- --forest:#263b32;--forest2:#405d4c;--gold:#bd9b60;
- --cream:#f3ecdc;--paper:#fffaf0;--ink:#342f27;
- --muted:#827966;--line:#d9cdb5;--wine:#653b45;
-}
+:root{--forest:#263b32;--forest2:#405d4c;--gold:#bd9b60;--cream:#f3ecdc;--paper:#fffaf0;--ink:#342f27;--muted:#827966;--line:#d9cdb5;--wine:#653b45}
 *{box-sizing:border-box}
-body{margin:0;background:
-radial-gradient(ellipse at 10% 10%,#dce4d2,transparent 45%),
-radial-gradient(ellipse at 90% 80%,#e9ddc7,transparent 40%),
-#eee8d8;color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;
-background-image:radial-gradient(#647b5d 1px,transparent 1px);background-size:22px 22px}
-header{background:linear-gradient(130deg,#20372e,#405b45,#263b32);
-color:#f5ead1;text-align:center;padding:35px 15px;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
+body{margin:0;background:radial-gradient(ellipse at 10% 10%,#dce4d2,transparent 45%),radial-gradient(ellipse at 90% 80%,#e9ddc7,transparent 40%),#eee8d8;color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#647b5d 1px,transparent 1px);background-size:22px 22px}
+header{background:linear-gradient(130deg,#20372e,#405b45,#263b32);color:#f5ead1;text-align:center;padding:35px 15px;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
 header:before,header:after{content:"❧";position:absolute;color:#d4bd8066;font-size:110px;top:10px}
 header:before{left:4%}header:after{right:4%;transform:scaleX(-1)}
 .brand{font:clamp(23px,5vw,39px) Cinzel,serif;letter-spacing:2px;margin:0}
 .subtitle{font:20px 'Cormorant Garamond',serif;color:#e3d3ad;margin:9px}
 .ornament{color:var(--gold);letter-spacing:8px;margin-top:12px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:12px;background:#fffaf0ed;
-position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-nav button{white-space:nowrap;border:0;background:transparent;color:var(--forest);
-padding:10px 13px;border-radius:20px;font-size:12px;font-weight:bold}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px;background:#fffaf0ed;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:0;background:transparent;color:var(--forest);padding:10px 13px;border-radius:20px;font-size:12px;font-weight:bold}
 nav button.active{background:var(--forest);color:white}
 main{max-width:1200px;margin:25px auto;padding:0 15px 50px}
 .page{display:none}.page.active{display:block}
@@ -57,9 +41,7 @@ textarea{min-height:80px}
 button,.btn{border:0;border-radius:8px;padding:11px 15px;background:var(--forest);color:#fff;font-weight:600;cursor:pointer;font-size:12px}
 button:hover,.btn:hover{background:var(--forest2)}
 button:disabled{opacity:.5;cursor:wait}
-.gold{background:var(--gold);color:#30271d}
-.light{background:#e8dfcb;color:var(--forest)}
-.danger{background:#914c4c}
+.gold{background:var(--gold);color:#30271d}.light{background:#e8dfcb;color:var(--forest)}.danger{background:#914c4c}
 .small{padding:7px 10px;font-size:10px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 13px}
@@ -81,23 +63,27 @@ button:disabled{opacity:.5;cursor:wait}
 .quote{font:22px 'Cormorant Garamond',serif;color:var(--forest);font-style:italic}
 .shelf{background:linear-gradient(#8c6845,#65452f);padding:14px 12px 0;border-radius:8px 8px 2px 2px;margin:22px 0 30px;box-shadow:0 8px 12px #362a1d33}
 .shelf-books{display:flex;align-items:flex-end;gap:5px;min-height:180px;overflow-x:auto;padding:8px 5px 0}
-.spine{width:39px;min-width:39px;height:155px;border-radius:5px 3px 0 0;
-display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;
-transform:rotate(180deg);font:11px Cinzel,serif;color:#fff4dc;
-border:1px solid #ffffff44;box-shadow:inset 3px 0 4px #0002;overflow:hidden;padding:7px}
+.spine{width:39px;min-width:39px;height:155px;border-radius:5px 3px 0 0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font:11px Cinzel,serif;color:#fff4dc;border:1px solid #ffffff44;box-shadow:inset 3px 0 4px #0002;overflow:hidden;padding:7px}
 .shelf-board{height:14px;background:linear-gradient(#c29a68,#785333);box-shadow:0 5px 6px #0004}
 .login-wrap{max-width:430px;margin:55px auto}
 #app{display:none}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263b32;color:white;padding:12px 18px;border-radius:20px;z-index:20;display:none;font-size:12px;max-width:90%;text-align:center}
 .statusline{font-size:11px;color:var(--muted);margin-top:8px}
 footer{text-align:center;padding:25px;color:#7a765e;font:18px 'Cormorant Garamond',serif}
+.reading-card{display:grid;grid-template-columns:115px 1fr;gap:16px;align-items:center}
+.reading-card img{width:115px;height:165px;object-fit:cover;border-radius:7px;box-shadow:0 5px 15px #0002}
+.reading-card h3{margin-top:0}
+.progress-text{display:flex;justify-content:space-between;font-size:12px;color:var(--forest);margin:8px 0}
+.progress-input{max-width:130px}
 .hidden{display:none!important}
 @media(max-width:600px){
- header{padding:28px 10px}header:before{left:-25px}header:after{right:-25px}
- main{padding:0 10px 40px;margin-top:18px}.panel{padding:14px}
- .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .cover{height:165px}.shelf-books{min-height:150px}
- .spine{height:130px;width:33px;min-width:33px}
+header{padding:28px 10px}header:before{left:-25px}header:after{right:-25px}
+main{padding:0 10px 40px;margin-top:18px}.panel{padding:14px}
+.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cover{height:165px}.shelf-books{min-height:150px}
+.spine{height:130px;width:33px;min-width:33px}
+.reading-card{grid-template-columns:90px 1fr;gap:12px}
+.reading-card img{width:90px;height:135px}
 }
 </style>
 </head>
@@ -152,8 +138,7 @@ footer{text-align:center;padding:25px;color:#7a765e;font:18px 'Cormorant Garamon
 
 <section id="coleccion" class="page">
 <h2>Tu colección</h2><p class="intro">Todos tus libros físicos.</p>
-<div class="panel">
-<div class="form-grid">
+<div class="panel"><div class="form-grid">
 <div><label>Buscar</label><input id="searchBooks" placeholder="Título, autor o saga"></div>
 <div><label>Estado</label><select id="filterStatus"><option value="">Todos</option><option>Por leer</option><option>Leyendo</option><option>Leído</option><option>Abandonado</option></select></div>
 <div><label>Ordenar</label><select id="sortBooks"><option value="newest">Más recientes</option><option value="title">Título A-Z</option><option value="author">Autor A-Z</option><option value="rating">Valoración</option></select></div>
@@ -176,15 +161,9 @@ footer{text-align:center;padding:25px;color:#7a765e;font:18px 'Cormorant Garamon
 <div><label>Estado</label><select id="status"><option>Por leer</option><option>Leyendo</option><option>Leído</option><option>Abandonado</option></select></div>
 <div><label>Fecha de inicio</label><input id="startDate" type="date"></div>
 <div><label>Fecha de finalización</label><input id="finishDate" type="date"></div>
-<div><label>Valoración</label><select id="rating">
-<option value="">Sin valorar</option>
-<option value="0">0</option><option value="0.5">0,5</option>
-<option value="1">1</option><option value="1.5">1,5</option>
-<option value="2">2</option><option value="2.5">2,5</option>
-<option value="3">3</option><option value="3.5">3,5</option>
-<option value="4">4</option><option value="4.5">4,5</option><option value="5">5</option>
-</select></div>
-<div><label>Páginas</label><input id="pages" type="number" min="0"></div>
+<div><label>Valoración</label><select id="rating"><option value="">Sin valorar</option><option value="0">0</option><option value="0.5">0,5</option><option value="1">1</option><option value="1.5">1,5</option><option value="2">2</option><option value="2.5">2,5</option><option value="3">3</option><option value="3.5">3,5</option><option value="4">4</option><option value="4.5">4,5</option><option value="5">5</option></select></div>
+<div><label>Páginas totales</label><input id="pages" type="number" min="0"></div>
+<div><label>Página actual</label><input id="currentPage" type="number" min="0" value="0"></div>
 <div><label>Portada (URL)</label><input id="cover" placeholder="https://..."></div>
 <div><label>Foto del lomo (URL)</label><input id="spinePhoto" placeholder="https://..."></div>
 </div>
@@ -200,30 +179,20 @@ footer{text-align:center;padding:25px;color:#7a765e;font:18px 'Cormorant Garamon
 <div><label>¿Quién te lo regaló?</label><input id="economyFrom" placeholder="Persona"></div>
 </div>
 <label>Notas personales</label><textarea id="notes" placeholder="Personajes, impresiones, recuerdos..."></textarea>
-<div class="actions">
-<button onclick="saveBook()">Guardar libro y economía</button>
-<button class="light" onclick="clearBookForm()">Limpiar</button>
-</div>
+<div class="actions"><button onclick="saveBook()">Guardar libro y economía</button><button class="light" onclick="clearBookForm()">Limpiar</button></div>
 </div>
 </section>
 
 <section id="estanterias" class="page">
 <h2>Tus estanterías</h2><p class="intro">Cada libro ocupa su propio lugar en Rivendell.</p>
-<div class="panel">
-<label>Nombre de la estantería</label><input id="shelfName" placeholder="Ej. Mi rincón de fantasía">
-<button style="margin-top:10px" onclick="addShelf()">Crear estantería</button>
-</div>
+<div class="panel"><label>Nombre de la estantería</label><input id="shelfName" placeholder="Ej. Mi rincón de fantasía"><button style="margin-top:10px" onclick="addShelf()">Crear estantería</button></div>
 <div id="shelfList"></div>
 </section>
 
 <section id="sagas" class="page">
 <h2>Las grandes sagas</h2><p class="intro">Organiza tus mundos literarios.</p>
-<div class="panel">
-<div class="form-grid">
-<div><label>Nombre de la saga</label><input id="newSagaName"></div>
-<div><label>Autor</label><input id="newSagaAuthor"></div>
-</div><button style="margin-top:12px" onclick="addSaga()">Añadir saga</button>
-</div><div id="sagaList" class="grid"></div>
+<div class="panel"><div class="form-grid"><div><label>Nombre de la saga</label><input id="newSagaName"></div><div><label>Autor</label><input id="newSagaAuthor"></div></div><button style="margin-top:12px" onclick="addSaga()">Añadir saga</button></div>
+<div id="sagaList" class="grid"></div>
 </section>
 
 <section id="estadisticas" class="page">
@@ -239,24 +208,13 @@ footer{text-align:center;padding:25px;color:#7a765e;font:18px 'Cormorant Garamon
 
 <section id="retos" class="page">
 <h2>El desafío de lectura</h2><p class="intro">Cada página es un paso más.</p>
-<div class="panel">
-<div class="form-grid">
-<div><label>Año</label><input id="challengeYear" type="number"></div>
-<div><label>Objetivo de libros</label><input id="challengeGoal" type="number" min="1"></div>
-</div>
-<button style="margin-top:12px" onclick="saveChallenge()">Guardar objetivo</button>
-<div id="challengeProgress" style="margin-top:20px"></div>
-</div>
+<div class="panel"><div class="form-grid"><div><label>Año</label><input id="challengeYear" type="number"></div><div><label>Objetivo de libros</label><input id="challengeGoal" type="number" min="1"></div></div><button style="margin-top:12px" onclick="saveChallenge()">Guardar objetivo</button><div id="challengeProgress" style="margin-top:20px"></div></div>
 </section>
 
 <section id="diario" class="page">
 <h2>Diario de lecturas</h2><p class="intro">Citas y recuerdos que quieres conservar.</p>
-<div class="panel">
-<label>Libro</label><select id="quoteBook"></select>
-<label>Frase o recuerdo</label><textarea id="quoteText"></textarea>
-<label>Página</label><input id="quotePage" type="number">
-<button style="margin-top:12px" onclick="addQuote()">Guardar recuerdo</button>
-</div><div id="quoteList"></div>
+<div class="panel"><label>Libro</label><select id="quoteBook"></select><label>Frase o recuerdo</label><textarea id="quoteText"></textarea><label>Página</label><input id="quotePage" type="number"><button style="margin-top:12px" onclick="addQuote()">Guardar recuerdo</button></div>
+<div id="quoteList"></div>
 </section>
 
 <section id="economia" class="page">
@@ -267,21 +225,9 @@ footer{text-align:center;padding:25px;color:#7a765e;font:18px 'Cormorant Garamon
 
 <section id="ajustes" class="page">
 <h2>El archivo de Rivendell</h2>
-<div class="panel">
-<h3>Cuenta</h3><p id="userEmail" class="statusline"></p>
-<button class="danger" onclick="logout()">Cerrar sesión</button>
-</div>
-<div class="panel">
-<h3>Copia de seguridad</h3>
-<div class="actions">
-<button onclick="exportData()">Exportar biblioteca</button>
-<label class="btn light" style="margin:0">Importar copia<input type="file" accept=".json" onchange="importData(event)" style="display:none"></label>
-</div>
-</div>
-<div class="panel">
-<h3>Sincronización</h3><p id="syncStatus" class="statusline">Conectando...</p>
-<button class="gold" onclick="loadCloud()">Actualizar desde la nube</button>
-</div>
+<div class="panel"><h3>Cuenta</h3><p id="userEmail" class="statusline"></p><button class="danger" onclick="logout()">Cerrar sesión</button></div>
+<div class="panel"><h3>Copia de seguridad</h3><div class="actions"><button onclick="exportData()">Exportar biblioteca</button><label class="btn light" style="margin:0">Importar copia<input type="file" accept=".json" onchange="importData(event)" style="display:none"></label></div></div>
+<div class="panel"><h3>Sincronización</h3><p id="syncStatus" class="statusline">Conectando...</p><button class="gold" onclick="loadCloud()">Actualizar desde la nube</button></div>
 </section>
 </main>
 <footer>✧ Entre hojas, estrellas y mundos por descubrir ✧</footer>
@@ -294,390 +240,285 @@ const SUPABASE_KEY='sb_publishable_zJ2-DwYAwYg2N1SyOZMtOA_l0Bq3bSd';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const today=()=>new Date().toLocaleDateString('en-CA');
 const makeId=()=>crypto.randomUUID();
-const emptyData=()=>({
- books:[],sagas:[],quotes:[],shelves:[],
- challenge:{year:new Date().getFullYear(),goal:30}
-});
-let data=emptyData(),user=null,editingId=null;
-let saveTimer=null,loadingCloud=false,lastCloudSave=0;
+const emptyData=()=>({books:[],sagas:[],quotes:[],shelves:[],challenge:{year:new Date().getFullYear(),goal:30}});
+let data=emptyData(),user=null,editingId=null,saveTimer=null,loadingCloud=false,lastCloudSave=0;
 
-function toast(message){
- const t=document.getElementById('toast');
- t.textContent=message;t.style.display='block';
- setTimeout(()=>t.style.display='none',2600);
-}
-function esc(s=''){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+function toast(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function setAuthMessage(s){document.getElementById('authMessage').textContent=s}
+
 async function signUp(){
- const email=document.getElementById('email').value.trim();
- const password=document.getElementById('password').value;
- if(!email||password.length<6){setAuthMessage('Introduce un correo y una contraseña de al menos 6 caracteres.');return}
- setAuthMessage('Creando cuenta...');
- const {data:result,error}=await db.auth.signUp({email,password});
- if(error){setAuthMessage(error.message);return}
- if(!result.session){setAuthMessage('Cuenta creada. Revisa tu correo para confirmar el registro.');return}
- await startApp(result.user);
+const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
+if(!email||password.length<6)return setAuthMessage('Introduce un correo y una contraseña de al menos 6 caracteres.');
+setAuthMessage('Creando cuenta...');
+const {data:r,error}=await db.auth.signUp({email,password});
+if(error)return setAuthMessage(error.message);
+if(!r.session)return setAuthMessage('Cuenta creada. Revisa tu correo para confirmar el registro.');
+await startApp(r.user);
 }
 async function signIn(){
- const email=document.getElementById('email').value.trim();
- const password=document.getElementById('password').value;
- if(!email||!password){setAuthMessage('Introduce correo y contraseña.');return}
- setAuthMessage('Entrando...');
- const {data:result,error}=await db.auth.signInWithPassword({email,password});
- if(error){setAuthMessage(error.message);return}
- await startApp(result.user);
+const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
+if(!email||!password)return setAuthMessage('Introduce correo y contraseña.');
+setAuthMessage('Entrando...');
+const {data:r,error}=await db.auth.signInWithPassword({email,password});
+if(error)return setAuthMessage(error.message);
+await startApp(r.user);
 }
 async function logout(){
- await saveCloud();
- await db.auth.signOut();
- user=null;data=emptyData();
- document.getElementById('app').style.display='none';
- document.getElementById('loginScreen').style.display='block';
+await saveCloud();await db.auth.signOut();user=null;data=emptyData();
+document.getElementById('app').style.display='none';document.getElementById('loginScreen').style.display='block';
 }
 async function startApp(currentUser){
- user=currentUser;
- document.getElementById('loginScreen').style.display='none';
- document.getElementById('app').style.display='block';
- document.getElementById('userEmail').textContent=user.email;
- await loadCloud();
- renderAll();
+if(user?.id===currentUser.id&&document.getElementById('app').style.display==='block')return;
+user=currentUser;document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';
+document.getElementById('userEmail').textContent=user.email;await loadCloud();
 }
 db.auth.onAuthStateChange((event,session)=>{
- if(event==='SIGNED_IN'&&session?.user&&!user)startApp(session.user);
- if(event==='SIGNED_OUT'){
-  user=null;document.getElementById('app').style.display='none';
-  document.getElementById('loginScreen').style.display='block';
- }
+if(event==='SIGNED_IN'&&session?.user&&!user)startApp(session.user);
+if(event==='SIGNED_OUT'){user=null;document.getElementById('app').style.display='none';document.getElementById('loginScreen').style.display='block'}
 });
+
 async function loadCloud(){
- if(!user)return;
- loadingCloud=true;
- document.getElementById('syncStatus').textContent='Descargando biblioteca...';
- const {data:row,error}=await db.from('library_data').select('data').eq('user_id',user.id).maybeSingle();
- if(error){
-  document.getElementById('syncStatus').textContent='Error: '+error.message;
-  loadingCloud=false;return;
- }
- if(row?.data){
-  data={...emptyData(),...row.data};
- }else{
-  data=emptyData();
-  const {error:insertError}=await db.from('library_data').upsert({
-   user_id:user.id,data
-  },{onConflict:'user_id'});
-  if(insertError)toast('No se pudo crear tu espacio: '+insertError.message);
- }
- loadingCloud=false;
- document.getElementById('syncStatus').textContent='Sincronización conectada ✓';
- renderAll();
+if(!user)return;loadingCloud=true;document.getElementById('syncStatus').textContent='Descargando biblioteca...';
+const {data:row,error}=await db.from('library_data').select('data').eq('user_id',user.id).maybeSingle();
+if(error){document.getElementById('syncStatus').textContent='Error: '+error.message;loadingCloud=false;return}
+if(row?.data)data={...emptyData(),...row.data};
+else{
+data=emptyData();
+const {error:insertError}=await db.from('library_data').upsert({user_id:user.id,data},{onConflict:'user_id'});
+if(insertError)toast('No se pudo crear tu espacio: '+insertError.message);
+}
+loadingCloud=false;document.getElementById('syncStatus').textContent='Sincronización conectada ✓';renderAll();
 }
 async function saveCloud(){
- if(!user||loadingCloud)return;
- clearTimeout(saveTimer);
- document.getElementById('syncStatus').textContent='Guardando cambios...';
- const snapshot=JSON.parse(JSON.stringify(data));
- const {error}=await db.from('library_data').upsert({
-  user_id:user.id,data:snapshot,updated_at:new Date().toISOString()
- },{onConflict:'user_id'});
- if(error){
-  document.getElementById('syncStatus').textContent='Error al guardar: '+error.message;
-  toast('No se pudo sincronizar. Comprueba tu conexión.');
- }else{
-  lastCloudSave=Date.now();
-  document.getElementById('syncStatus').textContent='Todo guardado en la nube ✓';
- }
+if(!user||loadingCloud)return;clearTimeout(saveTimer);
+document.getElementById('syncStatus').textContent='Guardando cambios...';
+const snapshot=JSON.parse(JSON.stringify(data));
+const {error}=await db.from('library_data').upsert({user_id:user.id,data:snapshot,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+if(error){document.getElementById('syncStatus').textContent='Error al guardar: '+error.message;toast('No se pudo sincronizar. Comprueba tu conexión.')}
+else{lastCloudSave=Date.now();document.getElementById('syncStatus').textContent='Todo guardado en la nube ✓'}
 }
 function saveData(){
- if(loadingCloud)return;
- clearTimeout(saveTimer);
- document.getElementById('syncStatus').textContent='Cambios pendientes...';
- saveTimer=setTimeout(saveCloud,700);
+if(loadingCloud)return;clearTimeout(saveTimer);
+document.getElementById('syncStatus').textContent='Cambios pendientes...';saveTimer=setTimeout(saveCloud,700);
 }
 function showPage(page){
- document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- renderAll();
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));renderAll();
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 
 function refreshSagaSelect(){
- const s=document.getElementById('sagaSelect'),v=s.value;
- s.innerHTML='<option value="">Independiente</option>'+data.sagas.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
- if(data.sagas.some(x=>x.id===v))s.value=v;
+const s=document.getElementById('sagaSelect'),v=s.value;
+s.innerHTML='<option value="">Independiente</option>'+data.sagas.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+if(data.sagas.some(x=>x.id===v))s.value=v;
 }
 function clearBookForm(){
- editingId=null;
- document.getElementById('formTitle').textContent='Añadir libro';
- ['isbn','title','author','sagaNumber','genre','publisher','startDate','finishDate','pages','cover','spinePhoto','notes','economyValue','economyPlace','economyFrom'].forEach(x=>document.getElementById(x).value='');
- document.getElementById('sagaSelect').value='';
- document.getElementById('status').value='Por leer';
- document.getElementById('rating').value='';
- document.getElementById('economyType').value='Comprado';
- document.getElementById('economyPrice').value='0';
- document.getElementById('economyDate').value=today();
+editingId=null;document.getElementById('formTitle').textContent='Añadir libro';
+['isbn','title','author','sagaNumber','genre','publisher','startDate','finishDate','pages','currentPage','cover','spinePhoto','notes','economyValue','economyPlace','economyFrom'].forEach(x=>document.getElementById(x).value='');
+document.getElementById('sagaSelect').value='';document.getElementById('status').value='Por leer';document.getElementById('rating').value='';
+document.getElementById('economyType').value='Comprado';document.getElementById('economyPrice').value='0';document.getElementById('economyDate').value=today();
 }
 function saveBook(){
- const title=document.getElementById('title').value.trim();
- const author=document.getElementById('author').value.trim();
- if(!title||!author){toast('Título y autor son obligatorios.');return}
- const old=data.books.find(b=>b.id===editingId);
- const book={
-  id:editingId||makeId(),
-  isbn:document.getElementById('isbn').value.trim(),
-  title,author,
-  sagaId:document.getElementById('sagaSelect').value,
-  sagaNumber:document.getElementById('sagaNumber').value.trim(),
-  genre:document.getElementById('genre').value.trim(),
-  publisher:document.getElementById('publisher').value.trim(),
-  status:document.getElementById('status').value,
-  startDate:document.getElementById('startDate').value,
-  finishDate:document.getElementById('finishDate').value,
-  rating:document.getElementById('rating').value===''?null:Number(document.getElementById('rating').value),
-  pages:Number(document.getElementById('pages').value)||0,
-  cover:document.getElementById('cover').value.trim(),
-  spinePhoto:document.getElementById('spinePhoto').value.trim(),
-  notes:document.getElementById('notes').value.trim(),
-  economy:{
-   type:document.getElementById('economyType').value,
-   price:Number(document.getElementById('economyPrice').value)||0,
-   value:Number(document.getElementById('economyValue').value)||0,
-   date:document.getElementById('economyDate').value||today(),
-   place:document.getElementById('economyPlace').value.trim(),
-   from:document.getElementById('economyFrom').value.trim()
-  },
-  createdAt:old?.createdAt||today()
- };
- if(book.finishDate)book.status='Leído';
- else if(book.startDate&&book.status==='Por leer')book.status='Leyendo';
- const i=data.books.findIndex(b=>b.id===book.id);
- if(i>=0)data.books[i]=book;else data.books.push(book);
- saveData();clearBookForm();toast('Libro y economía guardados juntos.');showPage('coleccion');
+const title=document.getElementById('title').value.trim(),author=document.getElementById('author').value.trim();
+if(!title||!author)return toast('Título y autor son obligatorios.');
+const old=data.books.find(b=>b.id===editingId);
+const pages=Math.max(0,Number(document.getElementById('pages').value)||0);
+const currentPage=Math.min(pages||Infinity,Math.max(0,Number(document.getElementById('currentPage').value)||0));
+const book={
+id:editingId||makeId(),isbn:document.getElementById('isbn').value.trim(),title,author,
+sagaId:document.getElementById('sagaSelect').value,sagaNumber:document.getElementById('sagaNumber').value.trim(),
+genre:document.getElementById('genre').value.trim(),publisher:document.getElementById('publisher').value.trim(),
+status:document.getElementById('status').value,startDate:document.getElementById('startDate').value,
+finishDate:document.getElementById('finishDate').value,rating:document.getElementById('rating').value===''?null:Number(document.getElementById('rating').value),
+pages,currentPage,cover:document.getElementById('cover').value.trim(),spinePhoto:document.getElementById('spinePhoto').value.trim(),
+notes:document.getElementById('notes').value.trim(),
+economy:{type:document.getElementById('economyType').value,price:Number(document.getElementById('economyPrice').value)||0,value:Number(document.getElementById('economyValue').value)||0,date:document.getElementById('economyDate').value||today(),place:document.getElementById('economyPlace').value.trim(),from:document.getElementById('economyFrom').value.trim()},
+createdAt:old?.createdAt||today()
+};
+if(book.finishDate){book.status='Leído';if(book.pages)book.currentPage=book.pages}
+else if(book.startDate&&book.status==='Por leer')book.status='Leyendo';
+const i=data.books.findIndex(b=>b.id===book.id);if(i>=0)data.books[i]=book;else data.books.push(book);
+saveData();clearBookForm();toast('Libro y progreso guardados.');showPage('coleccion');
 }
 function editBook(id){
- const b=data.books.find(x=>x.id===id);if(!b)return;
- editingId=id;showPage('anadir');refreshSagaSelect();
- document.getElementById('formTitle').textContent='Editar libro';
- const fields=['isbn','title','author','sagaNumber','genre','publisher','status','startDate','finishDate','rating','pages','cover','spinePhoto','notes'];
- fields.forEach(k=>document.getElementById(k).value=b[k]??'');
- document.getElementById('sagaSelect').value=b.sagaId||'';
- const e=b.economy||{};
- document.getElementById('economyType').value=e.type||'Comprado';
- document.getElementById('economyPrice').value=e.price??0;
- document.getElementById('economyValue').value=e.value??'';
- document.getElementById('economyDate').value=e.date||'';
- document.getElementById('economyPlace').value=e.place||'';
- document.getElementById('economyFrom').value=e.from||'';
+const b=data.books.find(x=>x.id===id);if(!b)return;
+editingId=id;showPage('anadir');refreshSagaSelect();document.getElementById('formTitle').textContent='Editar libro';
+['isbn','title','author','sagaNumber','genre','publisher','status','startDate','finishDate','rating','pages','cover','spinePhoto','notes'].forEach(k=>document.getElementById(k).value=b[k]??'');
+document.getElementById('currentPage').value=b.currentPage||0;document.getElementById('sagaSelect').value=b.sagaId||'';
+const e=b.economy||{};
+document.getElementById('economyType').value=e.type||'Comprado';document.getElementById('economyPrice').value=e.price??0;
+document.getElementById('economyValue').value=e.value??'';document.getElementById('economyDate').value=e.date||'';
+document.getElementById('economyPlace').value=e.place||'';document.getElementById('economyFrom').value=e.from||'';
 }
 function deleteBook(id){
- if(!confirm('¿Eliminar este libro?'))return;
- data.books=data.books.filter(b=>b.id!==id);
- data.quotes=data.quotes.filter(q=>q.bookId!==id);
- saveData();renderAll();toast('Libro eliminado.');
+if(!confirm('¿Eliminar este libro?'))return;
+data.books=data.books.filter(b=>b.id!==id);data.quotes=data.quotes.filter(q=>q.bookId!==id);
+data.shelves.forEach(s=>s.bookIds=s.bookIds.filter(x=>x!==id));saveData();renderAll();toast('Libro eliminado.');
 }
 function sagaName(id){return data.sagas.find(s=>s.id===id)?.name||''}
-function stars(n){
- if(n===null||n===undefined||n==='')return 'Sin valorar';
- return '★'.repeat(Math.floor(n))+(n%1?'½':'');
-}
+function stars(n){if(n===null||n===undefined||n==='')return 'Sin valorar';return '★'.repeat(Math.floor(n))+(n%1?'½':'')}
+function progress(b){return b.pages>0?Math.min(100,Math.round((Number(b.currentPage||0)/b.pages)*100)):0}
 function bookCard(b){
- const cover=b.cover?`<img src="${esc(b.cover)}" alt="Portada" onerror="this.style.display='none'">`:`<div class="placeholder">✧<br>${esc(b.title)}<br>❦</div>`;
- return `<article class="book-card">
- <div class="cover">${cover}</div><div class="book-info">
- <h3>${esc(b.title)}</h3><p>${esc(b.author)}</p>
- <span class="tag">${esc(b.status)}</span>
- ${b.sagaId?`<span class="tag">${esc(sagaName(b.sagaId))}</span>`:''}
- <p style="color:#a17b3d">${stars(b.rating)}</p>
- ${b.startDate?`<p>Inicio: ${esc(b.startDate)}</p>`:''}
- ${b.finishDate?`<p>Fin: ${esc(b.finishDate)}</p>`:''}
- <p>${b.economy?.type||'Sin registro'} · ${(Number(b.economy?.price)||0).toFixed(2)} €</p>
- <div class="book-actions">
- <button onclick="editBook('${b.id}')">Editar</button>
- <button class="danger" onclick="deleteBook('${b.id}')">Eliminar</button>
- </div></div></article>`;
+const cover=b.cover?`<img src="${esc(b.cover)}" alt="Portada" onerror="this.style.display='none'">`:`<div class="placeholder">✧<br>${esc(b.title)}<br>❦</div>`;
+return `<article class="book-card"><div class="cover">${cover}</div><div class="book-info"><h3>${esc(b.title)}</h3><p>${esc(b.author)}</p>
+<span class="tag">${esc(b.status)}</span>${b.sagaId?`<span class="tag">${esc(sagaName(b.sagaId))}</span>`:''}
+<p style="color:#a17b3d">${stars(b.rating)}</p>
+${b.status==='Leyendo'&&b.pages?`<p>${b.currentPage||0} / ${b.pages} páginas · ${progress(b)}%</p><div class="bar"><i style="width:${progress(b)}%"></i></div>`:''}
+${b.startDate?`<p>Inicio: ${esc(b.startDate)}</p>`:''}${b.finishDate?`<p>Fin: ${esc(b.finishDate)}</p>`:''}
+<p>${esc(b.economy?.type||'Sin registro')} · ${(Number(b.economy?.price)||0).toFixed(2)} €</p>
+<div class="book-actions"><button onclick="editBook('${b.id}')">Editar</button><button class="danger" onclick="deleteBook('${b.id}')">Eliminar</button></div></div></article>`;
 }
 function renderBooks(){
- const q=document.getElementById('searchBooks').value.toLowerCase();
- const f=document.getElementById('filterStatus').value;
- const sort=document.getElementById('sortBooks').value;
- let list=data.books.filter(b=>(!f||b.status===f)&&(`${b.title} ${b.author} ${sagaName(b.sagaId)}`).toLowerCase().includes(q));
- list.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):sort==='author'?a.author.localeCompare(b.author):sort==='rating'?(b.rating||0)-(a.rating||0):(b.createdAt||'').localeCompare(a.createdAt||''));
- document.getElementById('bookCollection').innerHTML=list.length?list.map(bookCard).join(''):'<div class="empty">Tu estantería espera nuevas historias. ✧</div>';
+const q=document.getElementById('searchBooks').value.toLowerCase(),f=document.getElementById('filterStatus').value,sort=document.getElementById('sortBooks').value;
+let list=data.books.filter(b=>(!f||b.status===f)&&(`${b.title} ${b.author} ${sagaName(b.sagaId)}`).toLowerCase().includes(q));
+list.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):sort==='author'?a.author.localeCompare(b.author):sort==='rating'?(b.rating||0)-(a.rating||0):(b.createdAt||'').localeCompare(a.createdAt||''));
+document.getElementById('bookCollection').innerHTML=list.length?list.map(bookCard).join(''):'<div class="empty">Tu estantería espera nuevas historias. ✧</div>';
 }
 ['searchBooks','filterStatus','sortBooks'].forEach(id=>document.getElementById(id).addEventListener(id==='searchBooks'?'input':'change',renderBooks));
 
 async function lookupISBN(){
- const isbn=document.getElementById('isbn').value.replace(/[-\s]/g,'');
- if(!isbn){toast('Escribe primero el ISBN.');return}
- try{
-  const r=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(isbn));
-  const j=await r.json();const v=j.items?.[0]?.volumeInfo;
-  if(!v){toast('No se encontró. Puedes completar la ficha manualmente.');return}
-  document.getElementById('title').value=v.title||'';
-  document.getElementById('author').value=v.authors?.join(', ')||'';
-  document.getElementById('publisher').value=v.publisher||'';
-  document.getElementById('pages').value=v.pageCount||'';
-  document.getElementById('cover').value=v.imageLinks?.thumbnail?.replace('http:','https:')||'';
-  toast('Datos encontrados. Comprueba la ficha antes de guardar.');
- }catch(e){toast('No se pudo consultar el ISBN.')}
+const isbn=document.getElementById('isbn').value.replace(/[-\s]/g,'');if(!isbn)return toast('Escribe primero el ISBN.');
+try{
+const r=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(isbn)),j=await r.json(),v=j.items?.[0]?.volumeInfo;
+if(!v)return toast('No se encontró. Puedes completar la ficha manualmente.');
+document.getElementById('title').value=v.title||'';document.getElementById('author').value=v.authors?.join(', ')||'';
+document.getElementById('publisher').value=v.publisher||'';document.getElementById('pages').value=v.pageCount||'';
+document.getElementById('cover').value=v.imageLinks?.thumbnail?.replace('http:','https:')||'';
+toast('Datos encontrados. Comprueba la ficha antes de guardar.');
+}catch(e){toast('No se pudo consultar el ISBN.')}
 }
-
 function addSaga(){
- const name=document.getElementById('newSagaName').value.trim();
- const author=document.getElementById('newSagaAuthor').value.trim();
- if(!name)return toast('Escribe un nombre.');
- data.sagas.push({id:makeId(),name,author});
- document.getElementById('newSagaName').value='';
- document.getElementById('newSagaAuthor').value='';
- saveData();renderSagas();refreshSagaSelect();toast('Saga añadida.');
+const name=document.getElementById('newSagaName').value.trim(),author=document.getElementById('newSagaAuthor').value.trim();
+if(!name)return toast('Escribe un nombre.');
+data.sagas.push({id:makeId(),name,author});document.getElementById('newSagaName').value='';document.getElementById('newSagaAuthor').value='';
+saveData();renderSagas();refreshSagaSelect();toast('Saga añadida.');
 }
 function deleteSaga(id){
- if(!confirm('¿Eliminar esta saga?'))return;
- data.books.forEach(b=>{if(b.sagaId===id)b.sagaId=''});
- data.sagas=data.sagas.filter(s=>s.id!==id);
- saveData();renderAll();
+if(!confirm('¿Eliminar esta saga?'))return;
+data.books.forEach(b=>{if(b.sagaId===id)b.sagaId=''});data.sagas=data.sagas.filter(s=>s.id!==id);saveData();renderAll();
 }
 function renderSagas(){
- refreshSagaSelect();
- document.getElementById('sagaList').innerHTML=data.sagas.length?data.sagas.map(s=>{
- const books=data.books.filter(b=>b.sagaId===s.id);
- return `<div class="saga-card"><h3>❧ ${esc(s.name)}</h3><p>${esc(s.author||'Autor no indicado')}</p><p>${books.length} libros</p><p>${books.map(b=>esc(b.title)).join(' · ')}</p><button class="danger small" onclick="deleteSaga('${s.id}')">Eliminar</button></div>`;
- }).join(''):'<div class="empty">Todavía no hay sagas.</div>';
+refreshSagaSelect();document.getElementById('sagaList').innerHTML=data.sagas.length?data.sagas.map(s=>{
+const books=data.books.filter(b=>b.sagaId===s.id);
+return `<div class="saga-card"><h3>❧ ${esc(s.name)}</h3><p>${esc(s.author||'Autor no indicado')}</p><p>${books.length} libros</p><p>${books.map(b=>esc(b.title)).join(' · ')}</p><button class="danger small" onclick="deleteSaga('${s.id}')">Eliminar</button></div>`;
+}).join(''):'<div class="empty">Todavía no hay sagas.</div>';
 }
 function addShelf(){
- const name=document.getElementById('shelfName').value.trim();
- if(!name)return toast('Ponle un nombre a la estantería.');
- data.shelves.push({id:makeId(),name,bookIds:[]});
- document.getElementById('shelfName').value='';
- saveData();renderShelves();
+const name=document.getElementById('shelfName').value.trim();if(!name)return toast('Ponle un nombre a la estantería.');
+data.shelves.push({id:makeId(),name,bookIds:[]});document.getElementById('shelfName').value='';saveData();renderShelves();
 }
 function renderShelves(){
- const el=document.getElementById('shelfList');
- el.innerHTML=data.shelves.map(s=>{
- const books=s.bookIds.map(id=>data.books.find(b=>b.id===id)).filter(Boolean);
- const remaining=data.books.filter(b=>!s.bookIds.includes(b.id));
- return `<div class="panel"><h3>❧ ${esc(s.name)}</h3>
- <label>Añadir libro</label>
- <select id="pick-${s.id}"><option value="">Selecciona un libro</option>${remaining.map(b=>`<option value="${b.id}">${esc(b.title)}</option>`).join('')}</select>
- <button class="small" onclick="putOnShelf('${s.id}')">Colocar</button>
- <div class="shelf"><div class="shelf-books">${books.map((b,i)=>`<div class="spine" title="${esc(b.title)}" style="height:${130+(i%4)*9}px;background:${['#526d53','#765347','#9b8052','#435c68','#744653'][i%5]}">${esc(b.title)}</div>`).join('')}</div><div class="shelf-board"></div></div>
- <button class="danger small" onclick="deleteShelf('${s.id}')">Eliminar estantería</button></div>`;
- }).join('')||'<div class="empty">Crea tu primera estantería.</div>';
+document.getElementById('shelfList').innerHTML=data.shelves.map(s=>{
+const books=s.bookIds.map(id=>data.books.find(b=>b.id===id)).filter(Boolean),remaining=data.books.filter(b=>!s.bookIds.includes(b.id));
+return `<div class="panel"><h3>❧ ${esc(s.name)}</h3><label>Añadir libro</label><select id="pick-${s.id}"><option value="">Selecciona un libro</option>${remaining.map(b=>`<option value="${b.id}">${esc(b.title)}</option>`).join('')}</select><button class="small" onclick="putOnShelf('${s.id}')">Colocar</button>
+<div class="shelf"><div class="shelf-books">${books.map((b,i)=>`<div class="spine" title="${esc(b.title)}" style="height:${130+(i%4)*9}px;background:${['#526d53','#765347','#9b8052','#435c68','#744653'][i%5]}">${esc(b.title)}</div>`).join('')}</div><div class="shelf-board"></div></div><button class="danger small" onclick="deleteShelf('${s.id}')">Eliminar estantería</button></div>`;
+}).join('')||'<div class="empty">Crea tu primera estantería.</div>';
 }
 function putOnShelf(id){
- const s=data.shelves.find(x=>x.id===id),v=document.getElementById('pick-'+id).value;
- if(!s||!v)return;
- s.bookIds.push(v);saveData();renderShelves();
+const s=data.shelves.find(x=>x.id===id),v=document.getElementById('pick-'+id).value;if(!s||!v)return;
+s.bookIds.push(v);saveData();renderShelves();
 }
-function deleteShelf(id){
- data.shelves=data.shelves.filter(s=>s.id!==id);saveData();renderShelves();
-}
-function countFinished(year){
- return data.books.filter(b=>b.status==='Leído'&&b.finishDate&&b.finishDate.startsWith(String(year))).length;
-}
+function deleteShelf(id){data.shelves=data.shelves.filter(s=>s.id!==id);saveData();renderShelves()}
+
+function countFinished(year){return data.books.filter(b=>b.status==='Leído'&&b.finishDate&&b.finishDate.startsWith(String(year))).length}
 function renderHome(){
- const total=data.books.length,read=data.books.filter(b=>b.status==='Leído').length,reading=data.books.filter(b=>b.status==='Leyendo').length;
- document.getElementById('homeStats').innerHTML=[
- ['Libros',total],['Leídos',read],['Leyendo',reading],['Sagas',data.sagas.length]
- ].map(x=>`<div class="stat"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join('');
- const current=data.books.filter(b=>b.status==='Leyendo');
- document.getElementById('currentlyReading').innerHTML=current.length?current.map(b=>`<p><b>${esc(b.title)}</b><br>${esc(b.author)}</p>`).join(''):'Todavía no hay lecturas actuales.';
- const goal=data.challenge.goal||30,done=countFinished(data.challenge.year);
- document.getElementById('homeChallenge').innerHTML=`<p>${done} de ${goal} libros</p><div class="bar"><i style="width:${Math.min(100,done/goal*100)}%"></i></div>`;
- document.getElementById('recentBooks').innerHTML=data.books.length?data.books.slice().reverse().slice(0,4).map(bookCard).join(''):'<div class="empty">Tu primera historia espera.</div>';
+const total=data.books.length,read=data.books.filter(b=>b.status==='Leído').length,reading=data.books.filter(b=>b.status==='Leyendo').length;
+document.getElementById('homeStats').innerHTML=[['Libros',total],['Leídos',read],['Leyendo',reading],['Sagas',data.sagas.length]].map(x=>`<div class="stat"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join('');
+const current=data.books.filter(b=>b.status==='Leyendo');
+document.getElementById('currentlyReading').innerHTML=current.length?current.map(b=>{
+const pct=progress(b),image=b.cover?`<img src="${esc(b.cover)}" alt="Portada de ${esc(b.title)}" onerror="this.style.display='none'">`:`<div class="placeholder">✧<br>${esc(b.title)}</div>`;
+return `<div class="reading-card">${image}<div><h3>${esc(b.title)}</h3><p>${esc(b.author)}</p>
+<p class="statusline">${b.currentPage||0} de ${b.pages||'?'} páginas</p>
+<div class="progress-text"><span>Progreso</span><strong>${pct}%</strong></div><div class="bar"><i style="width:${pct}%"></i></div>
+<label>Página actual</label><input class="progress-input" type="number" min="0" max="${b.pages||''}" value="${b.currentPage||0}" id="progress-${b.id}">
+<button class="small" onclick="updateProgress('${b.id}')">Actualizar</button>
+<button class="small light" onclick="editBook('${b.id}')">Editar ficha</button></div></div>`;
+}).join('<hr>'):'Todavía no hay lecturas actuales.';
+const goal=data.challenge.goal||30,done=countFinished(data.challenge.year);
+document.getElementById('homeChallenge').innerHTML=`<p>${done} de ${goal} libros</p><div class="bar"><i style="width:${Math.min(100,done/goal*100)}%"></i></div>`;
+document.getElementById('recentBooks').innerHTML=data.books.length?data.books.slice().reverse().slice(0,4).map(bookCard).join(''):'<div class="empty">Tu primera historia espera.</div>';
+}
+function updateProgress(id){
+const b=data.books.find(x=>x.id===id);if(!b)return;
+const input=document.getElementById('progress-'+id),value=Number(input.value);
+if(!Number.isFinite(value)||value<0)return toast('Introduce una página válida.');
+if(b.pages&&value>b.pages)return toast('La página no puede superar el total.');
+b.currentPage=value;
+if(b.pages&&value===b.pages){b.status='Leído';b.finishDate=today();toast('¡Has terminado el libro!')}
+saveData();renderAll();
 }
 function chart(id,items){
- const max=Math.max(1,...items.map(x=>x[1]));
- document.getElementById(id).innerHTML=items.map(([name,n])=>`<div class="bar-row"><span>${esc(name)}</span><div class="bar"><i style="width:${n/max*100}%"></i></div><b>${n}</b></div>`).join('');
+const max=Math.max(1,...items.map(x=>x[1]));
+document.getElementById(id).innerHTML=items.map(([name,n])=>`<div class="bar-row"><span>${esc(name)}</span><div class="bar"><i style="width:${n/max*100}%"></i></div><b>${n}</b></div>`).join('');
 }
 function renderStats(){
- const total=data.books.length,read=data.books.filter(b=>b.status==='Leído').length;
- const spent=data.books.reduce((s,b)=>s+(Number(b.economy?.price)||0),0);
- const rated=data.books.filter(b=>b.rating!==null&&b.rating!==undefined);
- const avg=rated.length?(rated.reduce((s,b)=>s+b.rating,0)/rated.length).toFixed(1):'—';
- document.getElementById('statsNumbers').innerHTML=[
- ['Libros',total],['Leídos',read],['Media',avg],['Gasto',spent.toFixed(2)+' €']
- ].map(x=>`<div class="stat"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join('');
- chart('statusChart',['Por leer','Leyendo','Leído','Abandonado'].map(s=>[s,data.books.filter(b=>b.status===s).length]));
- const months=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
- chart('monthlyChart',months.map((m,i)=>[m,data.books.filter(b=>b.finishDate&&new Date(b.finishDate+'T12:00:00').getFullYear()===new Date().getFullYear()&&new Date(b.finishDate+'T12:00:00').getMonth()===i).length]));
- chart('economyChart',['Comprado','Regalo','Intercambio'].map(s=>[s,data.books.filter(b=>b.economy?.type===s).length]));
- const authors={};data.books.filter(b=>b.status==='Leído').forEach(b=>authors[b.author]=(authors[b.author]||0)+1);
- chart('authorChart',Object.entries(authors).sort((a,b)=>b[1]-a[1]).slice(0,7));
+const total=data.books.length,read=data.books.filter(b=>b.status==='Leído').length,spent=data.books.reduce((s,b)=>s+(Number(b.economy?.price)||0),0);
+const rated=data.books.filter(b=>b.rating!==null&&b.rating!==undefined),avg=rated.length?(rated.reduce((s,b)=>s+b.rating,0)/rated.length).toFixed(1):'—';
+document.getElementById('statsNumbers').innerHTML=[['Libros',total],['Leídos',read],['Media',avg],['Gasto',spent.toFixed(2)+' €']].map(x=>`<div class="stat"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join('');
+chart('statusChart',['Por leer','Leyendo','Leído','Abandonado'].map(s=>[s,data.books.filter(b=>b.status===s).length]));
+const months=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+chart('monthlyChart',months.map((m,i)=>[m,data.books.filter(b=>b.finishDate&&new Date(b.finishDate+'T12:00:00').getFullYear()===new Date().getFullYear()&&new Date(b.finishDate+'T12:00:00').getMonth()===i).length]));
+chart('economyChart',['Comprado','Regalo','Intercambio'].map(s=>[s,data.books.filter(b=>b.economy?.type===s).length]));
+const authors={};data.books.filter(b=>b.status==='Leído').forEach(b=>authors[b.author]=(authors[b.author]||0)+1);
+chart('authorChart',Object.entries(authors).sort((a,b)=>b[1]-a[1]).slice(0,7));
 }
 function saveChallenge(){
- const year=Number(document.getElementById('challengeYear').value),goal=Number(document.getElementById('challengeGoal').value);
- if(!year||goal<1)return toast('Comprueba el objetivo.');
- data.challenge={year,goal};saveData();renderChallenge();renderHome();
+const year=Number(document.getElementById('challengeYear').value),goal=Number(document.getElementById('challengeGoal').value);
+if(!year||goal<1)return toast('Comprueba el objetivo.');
+data.challenge={year,goal};saveData();renderChallenge();renderHome();
 }
 function renderChallenge(){
- document.getElementById('challengeYear').value=data.challenge.year;
- document.getElementById('challengeGoal').value=data.challenge.goal;
- const done=countFinished(data.challenge.year),goal=data.challenge.goal;
- document.getElementById('challengeProgress').innerHTML=`<h3>${done} / ${goal} libros</h3><div class="bar"><i style="width:${Math.min(100,done/goal*100)}%"></i></div><p>${Math.round(done/goal*100)}% completado</p>`;
+document.getElementById('challengeYear').value=data.challenge.year;document.getElementById('challengeGoal').value=data.challenge.goal;
+const done=countFinished(data.challenge.year),goal=data.challenge.goal;
+document.getElementById('challengeProgress').innerHTML=`<h3>${done} / ${goal} libros</h3><div class="bar"><i style="width:${Math.min(100,done/goal*100)}%"></i></div><p>${Math.round(done/goal*100)}% completado</p>`;
 }
 function addQuote(){
- const bookId=document.getElementById('quoteBook').value;
- const text=document.getElementById('quoteText').value.trim();
- if(!bookId||!text)return toast('Selecciona un libro y escribe algo.');
- data.quotes.unshift({id:makeId(),bookId,text,page:document.getElementById('quotePage').value,date:today()});
- document.getElementById('quoteText').value='';document.getElementById('quotePage').value='';
- saveData();renderQuotes();
+const bookId=document.getElementById('quoteBook').value,text=document.getElementById('quoteText').value.trim();
+if(!bookId||!text)return toast('Selecciona un libro y escribe algo.');
+data.quotes.unshift({id:makeId(),bookId,text,page:document.getElementById('quotePage').value,date:today()});
+document.getElementById('quoteText').value='';document.getElementById('quotePage').value='';saveData();renderQuotes();
 }
 function deleteQuote(id){data.quotes=data.quotes.filter(q=>q.id!==id);saveData();renderQuotes()}
 function renderQuotes(){
- document.getElementById('quoteBook').innerHTML='<option value="">Selecciona un libro</option>'+data.books.map(b=>`<option value="${b.id}">${esc(b.title)}</option>`).join('');
- document.getElementById('quoteList').innerHTML=data.quotes.map(q=>{
- const b=data.books.find(x=>x.id===q.bookId);
- return `<div class="panel"><p class="quote">“${esc(q.text)}”</p><p>${esc(b?.title||'Libro eliminado')} · ${q.page?'Página '+esc(q.page):''} · ${esc(q.date)}</p><button class="danger small" onclick="deleteQuote('${q.id}')">Eliminar</button></div>`;
- }).join('')||'<div class="empty">Tu diario está esperando recuerdos.</div>';
+document.getElementById('quoteBook').innerHTML='<option value="">Selecciona un libro</option>'+data.books.map(b=>`<option value="${b.id}">${esc(b.title)}</option>`).join('');
+document.getElementById('quoteList').innerHTML=data.quotes.map(q=>{
+const b=data.books.find(x=>x.id===q.bookId);
+return `<div class="panel"><p class="quote">“${esc(q.text)}”</p><p>${esc(b?.title||'Libro eliminado')} · ${q.page?'Página '+esc(q.page):''} · ${esc(q.date)}</p><button class="danger small" onclick="deleteQuote('${q.id}')">Eliminar</button></div>`;
+}).join('')||'<div class="empty">Tu diario está esperando recuerdos.</div>';
 }
 function renderEconomy(){
- const books=data.books,spent=books.reduce((s,b)=>s+(Number(b.economy?.price)||0),0);
- const bought=books.filter(b=>b.economy?.type==='Comprado').length;
- const gifts=books.filter(b=>b.economy?.type==='Regalo').length;
- const exchanges=books.filter(b=>b.economy?.type==='Intercambio').length;
- document.getElementById('economyStats').innerHTML=[
- ['Gasto',spent.toFixed(2)+' €'],['Compras',bought],['Regalos',gifts],['Intercambios',exchanges]
- ].map(x=>`<div class="stat"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join('');
- document.getElementById('economyHistory').innerHTML=books.filter(b=>b.economy).map(b=>{
- const e=b.economy;
- return `<div style="padding:12px 0;border-bottom:1px solid var(--line)">
- <b>${esc(b.title)}</b> · ${esc(e.type||'')}
- <p class="statusline">${esc(e.date||'Fecha no indicada')} · ${esc(e.place||'Lugar no indicado')}${e.from?' · Regalo de: '+esc(e.from):''}</p>
- <p>Pagado: ${(Number(e.price)||0).toFixed(2)} € · Valor estimado: ${(Number(e.value)||0).toFixed(2)} €</p>
- <button class="small" onclick="editBook('${b.id}')">Editar ficha</button>
- </div>`;
- }).join('')||'<div class="empty">Todavía no hay registros económicos.</div>';
+const books=data.books,spent=books.reduce((s,b)=>s+(Number(b.economy?.price)||0),0);
+const bought=books.filter(b=>b.economy?.type==='Comprado').length,gifts=books.filter(b=>b.economy?.type==='Regalo').length,exchanges=books.filter(b=>b.economy?.type==='Intercambio').length;
+document.getElementById('economyStats').innerHTML=[['Gasto',spent.toFixed(2)+' €'],['Compras',bought],['Regalos',gifts],['Intercambios',exchanges]].map(x=>`<div class="stat"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join('');
+document.getElementById('economyHistory').innerHTML=books.filter(b=>b.economy).map(b=>{
+const e=b.economy;
+return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${esc(b.title)}</b> · ${esc(e.type||'')}<p class="statusline">${esc(e.date||'Fecha no indicada')} · ${esc(e.place||'Lugar no indicado')}${e.from?' · Regalo de: '+esc(e.from):''}</p><p>Pagado: ${(Number(e.price)||0).toFixed(2)} € · Valor estimado: ${(Number(e.value)||0).toFixed(2)} €</p><button class="small" onclick="editBook('${b.id}')">Editar ficha</button></div>`;
+}).join('')||'<div class="empty">Todavía no hay registros económicos.</div>';
 }
 function renderAll(){
- if(!user)return;
- renderHome();renderBooks();renderSagas();renderShelves();
- renderStats();renderChallenge();renderQuotes();renderEconomy();
+if(!user)return;renderHome();renderBooks();renderSagas();renderShelves();renderStats();renderChallenge();renderQuotes();renderEconomy();
 }
 function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);
- a.download='biblioteca-rivendell.json';a.click();URL.revokeObjectURL(a.href);
+const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download='biblioteca-rivendell.json';a.click();URL.revokeObjectURL(a.href);
 }
 function importData(event){
- const file=event.target.files[0];if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const d=JSON.parse(reader.result);
-   if(!Array.isArray(d.books)||!Array.isArray(d.sagas))throw new Error();
-   if(!confirm('Esto sustituirá tu biblioteca actual. ¿Continuar?'))return;
-   data={...emptyData(),...d};saveData();renderAll();toast('Biblioteca importada.');
-  }catch(e){toast('El archivo no es válido.')}
- };
- reader.readAsText(file);
+const file=event.target.files[0];if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const d=JSON.parse(reader.result);if(!Array.isArray(d.books)||!Array.isArray(d.sagas))throw new Error();
+if(!confirm('Esto sustituirá tu biblioteca actual. ¿Continuar?'))return;
+data={...emptyData(),...d};saveData();renderAll();toast('Biblioteca importada.');
+}catch(e){toast('El archivo no es válido.')}
+};
+reader.readAsText(file);
 }
 document.getElementById('economyDate').value=today();
 (async()=>{
- const {data:{session}}=await db.auth.getSession();
- if(session?.user)await startApp(session.user);
+const {data:{session}}=await db.auth.getSession();
+if(session?.user)await startApp(session.user);
 })();
 </script>
 </body>
