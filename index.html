@@ -72,7 +72,7 @@ body.night .bar{background:#223442}
 .saga-card,.wish-card{padding:15px;display:flex;flex-direction:column;gap:8px}
 .saga-list-items{margin:4px 0;padding-left:18px;font-size:12px;color:var(--ink)}
 .saga-list-items li{margin:3px 0}
-.quote{font:22px 'Cormorant Garamond',serif;color:var(--forest);font-style:italic}
+.quote{font:22px 'Cormorant Garamond',serif;color:var(--forest);font-style:italic;margin:0}
 .shelf{background:linear-gradient(#8c6845,#65452f);padding:14px 12px 0;border-radius:8px 8px 2px 2px;margin:22px 0 30px;box-shadow:0 8px 12px #362a1d33}
 .shelf-books{display:flex;align-items:flex-end;gap:5px;min-height:180px;overflow-x:auto;padding:8px 5px 0}
 .spine{width:39px;min-width:39px;height:155px;border-radius:5px 3px 0 0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font:11px Cinzel,serif;color:#fff4dc;border:1px solid #ffffff44;box-shadow:inset 3px 0 4px #0002;overflow:hidden;padding:7px;cursor:pointer;position:relative;background-size:cover;background-position:center}
@@ -100,6 +100,17 @@ footer{text-align:center;padding:25px;color:var(--muted);font:18px 'Cormorant Ga
 .modal{background:var(--paper);border:1px solid var(--gold);border-radius:16px;max-width:650px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:0 20px 50px #0004}
 .modal-top{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:start}
 .modal-top img{width:130px;border-radius:8px;box-shadow:0 5px 15px #0002}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.badge{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:var(--input-bg);opacity:.45}
+.badge.unlocked{opacity:1;border-color:var(--gold);box-shadow:0 4px 12px var(--shadow)}
+.badge strong{display:block;font-size:13px;color:var(--forest);margin:4px 0}
+.badge span{font-size:11px;color:var(--muted)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cal-head{text-align:center;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase}
+.cal-day{min-height:46px;border:1px solid var(--line);border-radius:8px;padding:5px;font-size:11px;background:var(--input-bg);display:flex;flex-direction:column;justify-content:space-between}
+.cal-day.empty{border-color:transparent;background:transparent;min-height:0;padding:0}
+.cal-day.has-book{border-color:var(--gold);background:#efe5c744;cursor:pointer}
+.cal-dot{font-size:10px;color:var(--forest);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){
 header{padding:28px 10px}header:before{left:-25px}header:after{right:-25px}
 .theme-toggle{top:10px;right:10px;padding:6px 10px}
@@ -111,6 +122,7 @@ main{padding:0 10px 40px;margin-top:18px}.panel{padding:14px}
 .reading-card img{width:90px;height:135px}
 .modal-top{grid-template-columns:1fr}
 .modal-top img{width:110px}
+.cal-day{min-height:38px;padding:3px;font-size:10px}
 }
 </style>
 </head>
@@ -161,9 +173,27 @@ main{padding:0 10px 40px;margin-top:18px}.panel{padding:14px}
 <div class="panel"><h3>✧ Lectura actual</h3><div id="currentlyReading" class="empty">Todavía no has comenzado un viaje.</div></div>
 <div class="panel"><h3>❦ Reto anual</h3><div id="homeChallenge"></div></div>
 </div>
+<div class="panel">
+<div class="panel-head">
+<h3>✦ ¿Qué leo ahora?</h3>
+<select id="oracleLength" aria-label="Duración">
+<option value="any">Cualquier extensión</option>
+<option value="short">Corto (≤ 300 págs)</option>
+<option value="long">Largo (&gt; 300 págs)</option>
+</select>
+</div>
+<div class="actions" style="margin-top:6px"><button class="gold" onclick="pickNextBook()">Sorpréndeme</button></div>
+<div id="oracleResult" class="statusline" style="margin-top:10px">Pulsa para elegir un libro pendiente al azar.</div>
+</div>
 <div class="panel"><h3>✦ Próximas lecturas (TBR)</h3><div id="nextReadList" class="book-grid"></div></div>
 <div class="panel"><h3>❧ Últimas incorporaciones</h3><div id="recentBooks" class="book-grid"></div></div>
-<div class="panel"><p class="quote">«No todos los que vagan están perdidos».</p></div>
+<div class="panel">
+<div class="panel-head">
+<p class="quote" id="homeQuoteText">«No todos los que vagan están perdidos».</p>
+<button class="small light" onclick="rotateQuote()">↻ Otra cita</button>
+</div>
+<p class="statusline" id="homeQuoteMeta" style="margin:4px 0 0"></p>
+</div>
 </section>
 
 <section id="coleccion" class="page">
@@ -261,6 +291,20 @@ main{padding:0 10px 40px;margin-top:18px}.panel{padding:14px}
 <div class="panel"><h3>Tipos de incorporación</h3><div id="economyChart"></div></div>
 <div class="panel"><h3>Autores más leídos</h3><div id="authorChart"></div></div>
 </div>
+<div class="panel">
+<h3>✧ Insignias de Rivendell</h3>
+<div id="badgesGrid" class="badge-grid"></div>
+</div>
+<div class="panel">
+<div class="panel-head">
+<h3>❦ Calendario de lecturas</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<select id="calMonth" aria-label="Mes del calendario"></select>
+<select id="calYear" aria-label="Año del calendario"></select>
+</div>
+</div>
+<div id="readingCalendar"></div>
+</div>
 </section>
 
 <section id="retos" class="page">
@@ -319,7 +363,13 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const today=()=>new Date().toLocaleDateString('en-CA');
 const makeId=()=>crypto.randomUUID();
 const emptyData=()=>({books:[],sagas:[],quotes:[],shelves:[],wishlist:[],challenge:{year:new Date().getFullYear(),goal:30}});
-let data=emptyData(),user=null,editingId=null,saveTimer=null,toastTimer=null,loadingCloud=false,lastCloudSave=0;
+const DEFAULT_QUOTES=[
+  {text:'No todos los que vagan están perdidos.',meta:'J. R. R. Tolkien'},
+  {text:'Incluso la persona más pequeña puede cambiar el curso del futuro.',meta:'La Comunidad del Anillo'},
+  {text:'Siempre hay esperanza.',meta:'Aragorn'},
+  {text:'Un mago nunca llega tarde, ni pronto; llega exactamente cuando se lo propone.',meta:'Gandalf'}
+];
+let data=emptyData(),user=null,editingId=null,saveTimer=null,toastTimer=null,loadingCloud=false,lastCloudSave=0,lastQuoteIdx=-1;
 
 function applyNightMode(isNight){
   document.body.classList.toggle('night',isNight);
@@ -535,6 +585,35 @@ ${quotes.length?`<hr><h3>Citas en el diario (${quotes.length})</h3>`+quotes.map(
 document.getElementById('detailModal').classList.add('open');
 }
 function closeModal(){document.getElementById('detailModal').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function pickNextBook(){
+  const mode=document.getElementById('oracleLength').value;
+  let pool=data.books.filter(b=>b.status==='Por leer');
+  if(mode==='short')pool=pool.filter(b=>b.pages>0&&b.pages<=300);
+  if(mode==='long')pool=pool.filter(b=>b.pages>300);
+  const box=document.getElementById('oracleResult');
+  if(!pool.length){
+    box.innerHTML='No hay libros pendientes que cumplan ese filtro.';
+    return;
+  }
+  const chosen=pool[Math.floor(Math.random()*pool.length)];
+  box.innerHTML=`Tu destino hoy es <b>${esc(chosen.title)}</b> de ${esc(chosen.author)}${chosen.pages?` (${chosen.pages} págs)`:''}.<div class="actions" style="margin-top:8px"><button class="small" onclick="openDetail('${chosen.id}')">Ver ficha</button><button class="small gold" onclick="quickSetStatus('${chosen.id}','Leyendo')">Empezar a leer</button></div>`;
+}
+function rotateQuote(){
+  const diaryQuotes=data.quotes.map(q=>{
+    const b=data.books.find(x=>x.id===q.bookId);
+    return {text:q.text,meta:b?`${b.title}${q.page?' · p. '+q.page:''}`:'Tu diario'};
+  });
+  const pool=diaryQuotes.length?diaryQuotes:DEFAULT_QUOTES;
+  let idx=Math.floor(Math.random()*pool.length);
+  if(pool.length>1&&idx===lastQuoteIdx)idx=(idx+1)%pool.length;
+  lastQuoteIdx=idx;
+  const item=pool[idx];
+  document.getElementById('homeQuoteText').textContent=`«${item.text}»`;
+  document.getElementById('homeQuoteMeta').textContent=item.meta||'';
+}
+
 function sagaName(id){return data.sagas.find(s=>s.id===id)?.name||''}
 function stars(n){if(n===null||n===undefined||n==='')return 'Sin valorar';return '★'.repeat(Math.floor(n))+(n%1?'½':'')}
 function progress(b){return b.pages>0?Math.min(100,Math.round((Number(b.currentPage||0)/b.pages)*100)):0}
@@ -796,6 +875,7 @@ document.getElementById('homeChallenge').innerHTML=`<p>${done} de ${goal} libros
 const nextList=data.books.filter(b=>b.nextRead&&b.status==='Por leer');
 document.getElementById('nextReadList').innerHTML=nextList.length?nextList.map(bookCard).join(''):'<div class="empty">Marca libros pendientes como «Siguiente lectura» para priorizarlos aquí.</div>';
 document.getElementById('recentBooks').innerHTML=data.books.length?data.books.slice().reverse().slice(0,4).map(bookCard).join(''):'<div class="empty">Tu primera historia espera.</div>';
+if(lastQuoteIdx===-1)rotateQuote();
 }
 function updateProgress(id){
 const b=data.books.find(x=>x.id===id);if(!b)return;
@@ -823,10 +903,68 @@ books.forEach(b=>{
 });
 return [...years].sort((a,b)=>b-a);
 }
+function renderBadges(readBooks,pagesRead){
+  const completedSaga=data.sagas.some(s=>{
+    const sb=data.books.filter(b=>b.sagaId===s.id);
+    return sb.length>0&&sb.every(b=>b.status==='Leído');
+  });
+  const hasLoan=data.books.some(b=>b.loan?.to);
+  const badges=[
+    {icon:'🌱',title:'Primer viaje',desc:'1 libro leído',ok:readBooks.length>=1},
+    {icon:'📚',title:'Coleccionista',desc:'15 libros físicos',ok:data.books.length>=15},
+    {icon:'✨',title:'Lectora constante',desc:'10 libros leídos',ok:readBooks.length>=10},
+    {icon:'📜',title:'Mil páginas',desc:'1.000+ págs leídas',ok:pagesRead>=1000},
+    {icon:'❧',title:'Saga cerrada',desc:'Completa una saga',ok:completedSaga},
+    {icon:'🤝',title:'Bibliotecaria generosa',desc:'Presta un libro',ok:hasLoan},
+    {icon:'✎',title:'Cronista',desc:'3 citas en el diario',ok:data.quotes.length>=3}
+  ];
+  document.getElementById('badgesGrid').innerHTML=badges.map(b=>`<div class="badge${b.ok?' unlocked':''}"><div>${b.icon}</div><strong>${esc(b.title)}</strong><span>${esc(b.desc)}</span></div>`).join('');
+}
+function renderCalendar(){
+  const cm=document.getElementById('calMonth');
+  const cy=document.getElementById('calYear');
+  const monthNames=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const now=new Date();
+  if(!cm.options.length){
+    cm.innerHTML=monthNames.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+    cm.value=String(now.getMonth());
+  }
+  const years=getYearsFrom(data.books,'finishDate');
+  const prevY=Number(cy.value);
+  cy.innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');
+  cy.value=String(years.includes(prevY)?prevY:now.getFullYear());
+
+  const month=Number(cm.value),year=Number(cy.value);
+  const firstDay=(new Date(year,month,1).getDay()+6)%7;
+  const daysInMonth=new Date(year,month+1,0).getDate();
+  const byDay={};
+  data.books.forEach(b=>{
+    if(!b.finishDate)return;
+    const dt=new Date(b.finishDate+'T12:00:00');
+    if(dt.getFullYear()===year&&dt.getMonth()===month){
+      const d=dt.getDate();
+      (byDay[d]=byDay[d]||[]).push(b);
+    }
+  });
+  const heads=['L','M','X','J','V','S','D'].map(h=>`<div class="cal-head">${h}</div>`).join('');
+  const blanks='<div class="cal-day empty"></div>'.repeat(firstDay);
+  let cells='';
+  for(let d=1;d<=daysInMonth;d++){
+    const list=byDay[d]||[];
+    if(list.length){
+      const first=list[0];
+      const label=list.length>1?`${first.title} (+${list.length-1})`:first.title;
+      cells+=`<div class="cal-day has-book" title="${esc(list.map(x=>x.title).join(', '))}" onclick="openDetail('${first.id}')"><span>${d}</span><span class="cal-dot">${esc(label)}</span></div>`;
+    }else cells+=`<div class="cal-day"><span>${d}</span></div>`;
+  }
+  document.getElementById('readingCalendar').innerHTML=`<div class="cal-grid">${heads}${blanks}${cells}</div>`;
+}
 function renderStats(){
-const total=data.books.length,read=data.books.filter(b=>b.status==='Leído').length,spent=data.books.reduce((s,b)=>s+(Number(b.economy?.price)||0),0);
+const total=data.books.length,readBooks=data.books.filter(b=>b.status==='Leído'),read=readBooks.length;
+const pagesRead=readBooks.reduce((s,b)=>s+(Number(b.pages)||0),0);
+const spent=data.books.reduce((s,b)=>s+(Number(b.economy?.price)||0),0);
 const rated=data.books.filter(b=>b.rating!==null&&b.rating!==undefined),avg=rated.length?(rated.reduce((s,b)=>s+b.rating,0)/rated.length).toFixed(1):'—';
-document.getElementById('statsNumbers').innerHTML=[['Libros',total],['Leídos',read],['Media',avg],['Gasto',spent.toFixed(2)+' €']].map(x=>`<div class="stat"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join('');
+document.getElementById('statsNumbers').innerHTML=[['Libros',total],['Leídos',read],['Págs leídas',pagesRead.toLocaleString('es-ES')],['Media',avg],['Gasto',spent.toFixed(2)+' €']].map(x=>`<div class="stat"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join('');
 chart('statusChart',['Por leer','Leyendo','Leído','Abandonado'].map(s=>[s,data.books.filter(b=>b.status===s).length]));
 
 const sy=document.getElementById('statsYear');
@@ -839,10 +977,15 @@ sy.value=String(selYear);
 const months=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 chart('monthlyChart',months.map((m,i)=>[m,data.books.filter(b=>b.finishDate&&new Date(b.finishDate+'T12:00:00').getFullYear()===selYear&&new Date(b.finishDate+'T12:00:00').getMonth()===i).length]));
 chart('economyChart',['Comprado','Regalo','Intercambio'].map(s=>[s,data.books.filter(b=>b.economy?.type===s).length]));
-const authors={};data.books.filter(b=>b.status==='Leído').forEach(b=>{authors[b.author]=(authors[b.author]||0)+1});
+const authors={};readBooks.forEach(b=>{authors[b.author]=(authors[b.author]||0)+1});
 chart('authorChart',Object.entries(authors).sort((a,b)=>b[1]-a[1]).slice(0,7));
+renderBadges(readBooks,pagesRead);
+renderCalendar();
 }
 document.getElementById('statsYear').addEventListener('change',renderStats);
+document.getElementById('calMonth').addEventListener('change',renderCalendar);
+document.getElementById('calYear').addEventListener('change',renderCalendar);
+
 function saveChallenge(){
 const year=Number(document.getElementById('challengeYear').value),goal=Number(document.getElementById('challengeGoal').value);
 if(!year||goal<1)return toast('Comprueba el objetivo.');
